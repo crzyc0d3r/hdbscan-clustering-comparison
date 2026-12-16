@@ -13,15 +13,7 @@ The example uses the actual scikit-learn estimators: `KMeans(n_clusters=6)` and 
 | `requirements.txt` | Pins the numerical libraries used by both entry points. |
 | `.gitignore` | Excludes generated output, environments, and interpreter caches. |
 
-```mermaid
-flowchart LR
-    D[Synthetic points and known labels] --> K[KMeans: six centroids]
-    D --> H[HDBSCAN: density and noise]
-    K --> M[Counts and adjusted Rand index]
-    H --> M
-    M --> R[HTML with SVG and JSON]
-    R --> P[Optional loopback preview]
-```
+![HDBSCAN clustering comparison workflow from Synthetic points and known labels to Optional loopback preview](docs/architecture.svg)
 
 ## Run
 
@@ -29,14 +21,14 @@ Python 3.11 or newer:
 
 ```powershell
 python -m venv .venv
-.venv/Scripts/python -m pip install -r requirements.txt
-.venv/Scripts/python -B compare.py --serve
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -B compare.py --serve
 ```
 
 Open <http://127.0.0.1:8884/>. On Linux/macOS, substitute `.venv/bin/python`. Omit `--serve` to write only `artifacts/index.html` and `artifacts/results.json`. Use `--seed 42` to try another reproducible dataset or `--output PATH` to choose the output directory.
 
 ```powershell
-python -B -m unittest -v
+.\.venv\Scripts\python.exe -B -m unittest -v
 ```
 
 ARI includes the injected noise as one ground-truth label, and noisy samples may overlap real groups. Cluster IDs have no meaning across estimators. The figure and scores illustrate this dataset only; they do not establish which algorithm is best on other data. The HTTP server serves only the generated page and numeric results and binds to `127.0.0.1`.
